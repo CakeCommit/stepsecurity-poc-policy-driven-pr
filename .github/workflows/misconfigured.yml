@@ -7,15 +7,20 @@ jobs:
   low-scoring-actions:
     runs-on: ubuntu-latest
     steps:
-      - uses: wandalen/wretry.action@master
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@95d9a5deda9de15063e7595e9719c11c38c90ae2 # v2.13.2
+        with:
+          egress-policy: audit
+
+      - uses: wandalen/wretry.action@e94c43bf2e865e7dbbd90b0c1061053f5888932a # master
         with:
           attempt_limit: 3
           command: echo "This might fail"
 
-      - uses: madhead/semver-utils@latest
+      - uses: step-security/semver-utils@4ae9c1fd6d1c5f8f152fe7e2efe8069a952c2ace # v4.3.2
         id: version
         with:
           version: 1.2.3
 
-      - uses: ethanis/nitpicker@v1
+      - uses: ethanis/nitpicker@c102a39683a80c7db9065f8eab7de8b58871f946 # v1.6
 
